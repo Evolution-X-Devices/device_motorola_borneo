@@ -17,6 +17,11 @@ on fs
 
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules abov_sar_mmi_overlay audio_snd_soc_aw882xx tps61280
 
+on boot
+    # Touchscreen
+    chown system system /sys/class/touchscreen/primary/gesture
+    chmod 0660 /sys/class/touchscreen/primary/gesture
+
 service capsense_reset /system/vendor/bin/capsense_reset
     class core
     user system
